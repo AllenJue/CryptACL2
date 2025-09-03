@@ -8,14 +8,14 @@ This project demonstrates a reusable approach to proving that cryptographic algo
 
 ## The Problem
 
-Traditional cryptographic proofs often have exponential complexity because they call recursive functions multiple times in the body. This makes them difficult or impossible to prove in theorem provers.
+Traditional cryptographic proofs often have exponential complexity because they call recursive functions multiple times in the body. This makes them difficult or cumbersome to prove in theorem provers.
 
 ## The Solution
 
 A general framework that:
 1. **Separates concerns**: Step functions vs. wrapper functions
-2. **Eliminates exponential complexity**: Single recursive calls only
-3. **Proves once, applies everywhere**: Functional instantiation for any algorithm
+2. **Proves once, applies everywhere**: Functional instantiation for any algorithm
+3. **Incorporates LLMs for Automation**: Given a few examples, LLMs may be able to recreate this in a few-shot setting.
 
 ## Current Status
 
