@@ -129,6 +129,9 @@
 ;; TOP-LEVEL WRAPPER FUNCTIONS (KEY ABSTRACTED AWAY)
 ;; ============================================================================
 
+;; Test key: 0xCAFEBABE (3405691582 in decimal)
+(defconst *test-key* #xCAFEBABE)
+
 ;; Top-level encryption wrapper that uses the test key
 (defun encrypt-n-rounds (val n)
   (declare (xargs :guard (and (integerp val) (natp n))))
@@ -149,15 +152,11 @@
   (implies (and (integerp val)
                 (natp n))
            (equal (decrypt-n-rounds (encrypt-n-rounds val n) n)
-                  val))
-  :hints (("Goal" :induct (encrypt-n-rounds val n))))
+                  val)))
 
 ;; ============================================================================
 ;; CONCRETE TEST CASES WITH 0xCAFEBABE KEY
 ;; ============================================================================
-
-;; Test key: 0xCAFEBABE (3405691582 in decimal)
-(defconst *test-key* #xCAFEBABE)
 
 ;; Test Case 1: Single round encryption/decryption
 (defthm test-case-1-single-round
